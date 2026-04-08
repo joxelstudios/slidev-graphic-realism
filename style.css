@@ -1,0 +1,399 @@
+/* === Graphic-realism / Marathon-inspired theme === */
+/* Sterile, clean, mil-spec. Lots of bone whitespace. */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Archivo+Black&display=swap');
+
+:root {
+  --gr-orange: #ff5b1f;
+  --gr-blue:   #1320ff;
+  --gr-acid:   #c8ff2a;
+  --gr-bone:   #ece7dc;
+  --gr-bone-2: #e1dccf;
+  --gr-ink:    #0a0a0a;
+}
+
+/* Force bone background EVERYWHERE — beat seriph theme */
+html, body, #app, .slidev-page, .slidev-layout {
+  background: var(--gr-bone) !important;
+  color: var(--gr-ink);
+}
+
+.slidev-layout {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  padding: 3rem 3.6rem 3.4rem;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(10,10,10,0.10) 1px, transparent 0) !important;
+  background-size: 28px 28px !important;
+  background-color: var(--gr-bone) !important;
+}
+
+/* registration crosshairs in all four corners */
+.slidev-layout::before,
+.slidev-layout::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--gr-ink), var(--gr-ink)) center/100% 1px no-repeat,
+    linear-gradient(var(--gr-ink), var(--gr-ink)) center/1px 100% no-repeat;
+  opacity: 0.55;
+}
+.slidev-layout::before { top: 18px; left: 22px; }
+.slidev-layout::after  { bottom: 18px; right: 22px; }
+
+/* mil-spec frame border — barely-there hairline */
+.slidev-layout {
+  box-shadow: inset 0 0 0 1px rgba(10,10,10,0.12);
+}
+
+/* === TYPOGRAPHY === */
+
+.slidev-layout h1 {
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 900;
+  font-size: 3rem;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--gr-ink);
+  margin: 0 0 1.4rem;
+  padding: 0;
+}
+.slidev-layout h1::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 6px;
+  background: var(--gr-orange);
+  margin-top: 0.5rem;
+}
+
+.slidev-layout h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+  color: var(--gr-blue);
+  letter-spacing: 0.02em;
+  margin-top: 0.4rem;
+}
+
+.slidev-layout h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gr-orange);
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  margin: 0 0 0.6rem;
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--gr-ink);
+  font-weight: 500;
+}
+
+.slidev-layout strong { color: var(--gr-blue); font-weight: 700; }
+.slidev-layout em     { color: var(--gr-orange); font-style: normal; }
+.slidev-layout a      { color: var(--gr-blue); text-decoration: underline; }
+
+.slidev-layout ul { list-style: none; padding-left: 0; margin: 0; }
+.slidev-layout ul > li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin: 0.3rem 0;
+}
+.slidev-layout ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 8px;
+  height: 8px;
+  background: var(--gr-orange);
+}
+
+.slidev-layout ol { padding-left: 1.6rem; }
+.slidev-layout ol li::marker {
+  font-family: 'Archivo Black', sans-serif;
+  color: var(--gr-orange);
+}
+
+.slidev-layout blockquote {
+  border: none;
+  border-left: 6px solid var(--gr-ink);
+  background: transparent;
+  color: var(--gr-ink);
+  padding: 0.6rem 1.2rem;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 1.2rem 0;
+}
+.slidev-layout blockquote p { font-size: inherit; font-weight: inherit; font-family: inherit; }
+
+.slidev-layout table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+}
+.slidev-layout th {
+  background: transparent;
+  color: var(--gr-ink);
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.4rem 0.7rem 0.4rem 0;
+  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  border-bottom: 2px solid var(--gr-ink);
+}
+.slidev-layout td {
+  background: transparent;
+  border-bottom: 1px solid rgba(10,10,10,0.18);
+  padding: 0.5rem 0.7rem 0.5rem 0;
+}
+
+/* Inline code chips — high contrast (WCAG AAA) */
+.slidev-layout :not(pre) > code,
+.slidev-layout p code,
+.slidev-layout li code,
+.slidev-layout td code,
+.slidev-layout h1 code,
+.slidev-layout h2 code,
+.slidev-layout h3 code {
+  background: var(--gr-ink) !important;
+  color: var(--gr-bone) !important;
+  padding: 0.1em 0.45em !important;
+  font-size: 0.85em !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-weight: 500 !important;
+  border-radius: 0 !important;
+  text-shadow: none !important;
+}
+.slidev-layout :not(pre) > code::before,
+.slidev-layout :not(pre) > code::after { content: '' !important; }
+
+.slidev-layout pre {
+  background: var(--gr-ink) !important;
+  border-left: 4px solid var(--gr-orange);
+  padding: 1rem !important;
+}
+.slidev-layout pre code {
+  background: transparent !important;
+  color: var(--gr-bone) !important;
+}
+
+/* === COMPONENTS === */
+
+/* mil-spec corner labels */
+.gr-tag {
+  display: inline-block;
+  background: var(--gr-ink);
+  color: var(--gr-acid);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  padding: 0.18em 0.55em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.gr-tag.alt  { background: var(--gr-orange); color: var(--gr-ink); }
+.gr-tag.blue { background: var(--gr-blue);   color: var(--gr-bone); }
+
+/* hairline rules instead of stripes */
+.gr-rule {
+  height: 1px;
+  background: var(--gr-ink);
+  margin: 1rem 0;
+  opacity: 0.85;
+}
+.gr-rule-thick {
+  height: 4px;
+  background: var(--gr-ink);
+  margin: 1rem 0;
+}
+
+/* color-block panels — used sparingly */
+.gr-panel {
+  background: var(--gr-bone-2);
+  border: 1px solid var(--gr-ink);
+  padding: 1rem 1.2rem;
+}
+.gr-panel-orange { background: var(--gr-orange); color: var(--gr-ink);  border: 1px solid var(--gr-ink); padding: 1rem 1.2rem; }
+.gr-panel-blue   { background: var(--gr-blue);   color: var(--gr-bone); border: 1px solid var(--gr-ink); padding: 1rem 1.2rem; }
+.gr-panel-ink    { background: var(--gr-ink);    color: var(--gr-acid); border: 1px solid var(--gr-ink); padding: 1rem 1.2rem; }
+
+/* vertical stamped wordmark — Marathon-style */
+.gr-stamp-vert {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 5rem;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--gr-ink);
+}
+.gr-stamp-vert.acid   { background: var(--gr-acid);   padding: 0.4rem 0.15rem; }
+.gr-stamp-vert.orange { background: var(--gr-orange); padding: 0.4rem 0.15rem; }
+
+/* data-matrix square (pure CSS pixel grid) */
+.gr-matrix {
+  width: 38px;
+  height: 38px;
+  background:
+    linear-gradient(var(--gr-ink), var(--gr-ink)),
+    linear-gradient(var(--gr-ink), var(--gr-ink)),
+    linear-gradient(var(--gr-ink), var(--gr-ink)),
+    linear-gradient(var(--gr-ink), var(--gr-ink)),
+    linear-gradient(var(--gr-ink), var(--gr-ink)),
+    linear-gradient(var(--gr-ink), var(--gr-ink)),
+    linear-gradient(var(--gr-ink), var(--gr-ink)),
+    linear-gradient(var(--gr-ink), var(--gr-ink)),
+    linear-gradient(var(--gr-ink), var(--gr-ink));
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  background-position:
+    0 0, 6px 12px, 12px 0, 12px 24px,
+    18px 6px, 24px 12px, 24px 24px,
+    30px 0, 30px 18px;
+  border: 1px solid var(--gr-ink);
+}
+
+/* SVG-style pixel glyph using radial-gradient grid */
+.gr-pixel {
+  width: 32px;
+  height: 32px;
+  background-image:
+    radial-gradient(var(--gr-ink) 40%, transparent 41%);
+  background-size: 6px 6px;
+  opacity: 0.8;
+}
+
+/* === COVER SLIDE === */
+.cover {
+  padding: 0 !important;
+  background: var(--gr-bone) !important;
+}
+.cover::before, .cover::after { display: none; }
+
+.cover-grid {
+  display: grid;
+  grid-template-columns: 110px 1fr 80px;
+  height: 100%;
+  background: var(--gr-bone);
+}
+.cover-left {
+  background: var(--gr-orange);
+  border-right: 1px solid var(--gr-ink);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 0;
+}
+.cover-left .gr-stamp-vert {
+  background: transparent;
+  color: var(--gr-ink);
+  font-size: 4.5rem;
+}
+.cover-right {
+  background: var(--gr-blue);
+  border-left: 1px solid var(--gr-ink);
+  position: relative;
+}
+.cover-right-inner {
+  position: absolute;
+  inset: 24px 12px;
+  background-image: radial-gradient(rgba(236,231,220,0.7) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+.cover-main {
+  padding: 2.4rem 2.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--gr-bone);
+  background-image: radial-gradient(rgba(10,10,10,0.10) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.cover-meta-top { display: flex; gap: 0.4rem; }
+.cover-title .cover-h1 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 4.6rem;
+  line-height: 0.85;
+  letter-spacing: -0.025em;
+  margin: 1rem 0 0.6rem;
+  color: var(--gr-ink);
+  text-transform: uppercase;
+}
+.cover-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  font-weight: 500;
+  max-width: 36rem;
+  border-top: 2px solid var(--gr-ink);
+  border-bottom: 2px solid var(--gr-ink);
+  padding: 0.85rem 0;
+  margin: 0.6rem 0 1rem;
+  color: var(--gr-ink);
+  background: var(--gr-bone);
+  position: relative;
+  z-index: 2;
+}
+.cover-meta-bot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cover-meta-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: 0.3rem;
+  letter-spacing: 0.05em;
+  color: var(--gr-ink);
+}
+
+/* footer slide identifier */
+.slidev-page::after {
+  content: 'HDR // AI SYMPOSIUM // 26.04.10';
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  color: var(--gr-ink);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* === MERMAID OVERRIDES === */
+.slidev-layout .mermaid svg { max-width: 100%; height: auto; }
+.slidev-layout .mermaid .edgeLabel,
+.slidev-layout .mermaid .edgeLabel *,
+.slidev-layout .mermaid .edgeLabel rect,
+.slidev-layout .mermaid .edgeLabel span,
+.slidev-layout .mermaid .edgeLabel p,
+.slidev-layout .mermaid .edgeLabel foreignObject div {
+  background: var(--gr-bone) !important;
+  background-color: var(--gr-bone) !important;
+  color: var(--gr-ink) !important;
+  fill: var(--gr-bone) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+}

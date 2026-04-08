@@ -1,0 +1,14 @@
+{
+  "name": "slidev-graphic-realism",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md",
+    "export": "slidev export slides.md"
+  },
+  "dependencies": {
+    "@slidev/cli": "^52.14.2",
+    "@slidev/theme-seriph": "^1.0.4"
+  }
+}
